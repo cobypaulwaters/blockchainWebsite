@@ -1,0 +1,348 @@
+/* Universal Resets and Base Styles */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root { 
+    --backgroundcolor: #FFFFFF;
+    --primarycolor: #c8102e;
+    --secondarycolor: #121212;
+    --textcolor: #a9a9a9;
+    --ebackgroundcolor: #f5f5f5;
+    --secondaryprimarycolor: #dc143c; 
+}
+
+body { 
+    font-family: 'Unbounded', sans-serif; 
+    background-color: var(--backgroundcolor);
+    color: var(--textcolor);
+    overflow-x: hidden; /* Prevent horizontal scroll */ 
+    line-height: 1.6;
+    /* FIX: Corrected the typo in 'background-color' transition property */
+    transition: background-color 0.3s ease, color 0.3s ease; 
+}
+
+
+/* Navigation Bar Styles */
+nav { 
+    position: fixed; /* keeps nav at the top */
+    top: 0; /* stick to the top */
+    width: 100vw; /* full width */  
+    padding: 1.5rem 2rem; /* increased padding for better spacing */
+    z-index: 1000; /* ensure it stays above other content */ 
+    background-color: var(--backgroundcolor); /* Ensure nav background is solid */
+
+    /* transform: translateY(-100%) ; 
+    opacity : 0;
+    animation: none !important;  */
+} 
+
+.nav-container { 
+    display: flex;  
+    justify-content: flex-start; 
+    align-items: center;
+    max-width: 1600px; 
+    margin: 0 auto;
+    gap: 3rem;
+}
+
+.logo { 
+    font-size: 1.8rem; 
+    font-weight: 700; 
+    color: var(--primarycolor); 
+    text-decoration: none;
+}
+
+.nav-links { 
+    display: flex; 
+    gap: 2rem;
+    list-style: none;
+    font-size: 1rem;
+}
+
+.nav-links a { 
+    text-decoration: none;
+    color: var(--textcolor);
+}
+
+.nav-links a:hover { 
+    color: var(--primarycolor); 
+    transition: color 0.3s ease; 
+}
+
+.accounts { 
+    margin-left: auto; /* Pushes accounts to the right in the nav container */
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn { 
+    padding: 0.5rem 1rem; 
+    border: none; 
+    border-radius: 10px; 
+    font-size: 1rem; 
+    cursor: pointer; 
+    text-decoration: none;
+    margin-left: 1rem;
+    color: var(--textcolor);
+}
+
+.signup { 
+    background-color: var(--primarycolor); 
+    color: var(--backgroundcolor);
+}
+
+.signup:hover { 
+    background-color: var(--secondaryprimarycolor); 
+    transition: background-color 0.3s ease; 
+}
+
+.login:hover { 
+    color: var(--primarycolor); 
+    transition: color 0.3s ease; 
+}
+
+
+/* Mobile Nav */ 
+.mobile-menu { 
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%; /* full width */
+    height: 100vh;
+    background-color: var(--backgroundcolor);
+    /* display: flex; REMOVED, will be controlled by JS/Media Query */
+    align-items: center;
+    z-index: 1001;
+    flex-direction: column;
+    padding: 1rem 2rem;
+
+    transform: translateX(-100%); /* initially hide the mobile menu */ 
+    transition: transform 0.3s ease-in-out;
+}
+
+
+/* Hero Section Styles */
+.hero { 
+    height: 100vh; 
+    display: flex; 
+    /* FIX: Changed to row for a side-by-side layout */
+    flex-direction: row; 
+    justify-content: space-between; /* Puts space between content and model */
+    align-items: center; /* Centers items vertically within the hero section */
+    color: var(--secondarycolor); 
+
+    padding: 0 10rem; /* Left/Right padding */
+}
+
+.hero-content { 
+    /* FIX: Set an explicit width for the left column */
+    width: 50%; 
+    position: relative;
+    z-index: 10;
+    text-align: left; /* Align all content left */
+    order: 1; /* Ensure content appears first in flex order */
+}
+
+.hero-title { 
+    font-size: 2.5rem; 
+    margin-bottom: 1rem; 
+    /* The strong tag style needs to be outside the hero-title declaration block, 
+       if you are using standard CSS. If using SASS/LESS, this is fine. 
+       For standard CSS, move it out: */
+    /* strong { color: var(--secondaryprimarycolor); } */
+}
+
+.hero-title strong {
+     color: var(--secondaryprimarycolor); 
+}
+
+
+.hero-description { 
+    font-size: 1rem; 
+    margin-bottom: 2rem;
+    color: var(--textcolor);
+
+    /* FIX: Removed auto margins to align left in the new flex context */
+    margin-left: 0; 
+    margin-right: 0;
+    text-align: left;
+} 
+
+.email-form { 
+    display: flex; 
+    border: 1px solid var(--secondarycolor); 
+    border-radius: 50px;
+    overflow: hidden; /* ensures rounded corners */
+    
+    /* FIX: Removed conflicting widths and ensured left alignment */
+    width: 75%; /* Fill the 50% content container width */
+    max-width: none; /* No max-width restriction here */
+
+    /* FIX: Removed auto margins to align left in the new flex context */
+    margin-left: 0; 
+    margin-right: 0;
+    margin-bottom: 2rem; 
+}
+
+.email-form .email { 
+    border: none; 
+    padding: 20px 10px; 
+    outline: none; /* Removed the outline variable, use 'none' */
+    flex-grow: 1; 
+}
+
+.email-form .btn.signup { 
+    /* FIX: all: unset worked! Re-applying necessary styles */
+    all: unset;
+    display: block; /* needs to be block/inline-block for padding to work well */
+    box-sizing: border-box; 
+
+    border: none; 
+    box-shadow: none; 
+    background-color: var(--primarycolor);
+    color: var(--backgroundcolor);
+
+    padding: 20px 25px; 
+    border-radius: 0 50px 50px 0; /* Keep the right-side curve */
+    cursor: pointer;
+
+    transition: background-color 0.3s ease;
+}
+
+
+.email-form .btn.signup:focus,
+.email-form .btn.signup:active {
+    outline: none;
+    box-shadow: none;
+}
+
+.hero-3d-model { 
+    /* FIX: Changed to relative position to stay in normal flow */
+    position: relative;
+    /* FIX: Set explicit width for the right column */
+    width: 100%; 
+    height: 100%; 
+
+    pointer-events: none; /* Keeps model static/unclickable */
+
+    /* Remove margin auto as flexbox handles positioning */
+    margin-left: 0; 
+    margin-right: 0;
+    order: 2; /* Ensure model appears second in flex order */
+
+    transform: translateY(-100px); /* slight upward offset for better centering */
+}
+
+
+
+
+/* Crypto Banner Section */
+.crypto-banner-wrapper {
+    overflow: hidden; /* Ensures no overflow from animations */
+    background-color: #f9f9f9;
+}
+
+.crypto-banner { 
+    display: flex; 
+    justify-content: center;
+    gap: 2rem;
+    padding: 3rem 0;
+    white-space: nowrap;
+    animation: scroll-left 20s linear infinite;
+    color: black;
+
+    width: max-content; /* Adjust width based on content */
+}
+
+@keyframes scroll-left { 
+    0% { transform: translateX(0); } /* Start at original position */
+    100% { transform: translateX(-50%); } /* Adjust based on content width */
+}
+
+
+
+/* Memberhip Section */
+.membership-options-wrapper {
+    overflow: hidden; /* Ensures no overflow from animations */
+}
+
+.membership-options-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    padding: 3rem;
+    color: var(--secondarycolor);
+}
+
+p { 
+    font-size: 1.3rem;
+    color: var(--textcolor);
+}
+
+.membership-options-content { 
+    display: flex; 
+    justify-content: center; 
+    gap: 2rem; 
+    padding: 0 5rem 5rem 5rem; 
+}
+
+.membership-options-cards { 
+    display: flex; 
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 2rem; 
+    width: 100%; /* Full width of the container */
+    align-items: stretch; /* Ensure cards stretch to same height */
+}
+
+.membership-options-cards h2 { 
+    color: var(--secondaryprimarycolor);
+    margin-bottom: 1rem;
+}
+
+.membership-card { 
+    flex: 1; /* Equal width cards */
+    padding: 2rem;
+    background-color: var(--backgroundcolor);
+    border: 2px solid var(--ebackgroundcolor);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    text-align: center; 
+
+    display: flex; 
+    flex-direction: column;
+}
+
+.membership-price {
+    margin-bottom: 1rem;
+    color: var(--secondarycolor);
+}
+
+.membership-card ul { 
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 2rem;
+    color: var(--secondarycolor);
+}
+
+.membership-card li { 
+    margin-bottom: 0.5rem;
+    color: var(--textcolor);
+}
+
+.membership-card p2 { 
+    margin-bottom: 1.5rem;
+    color: var(--secondaryprimarycolor);
+}
+
+.select-plan { 
+    margin-top: auto; /* Push button to the bottom */
+    background-color: var(--primarycolor); 
+    color: var(--backgroundcolor); 
+    border-radius: 10px;
+}

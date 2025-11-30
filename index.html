@@ -1,0 +1,175 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>  
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earn Crypto Every Transaction</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://fonts.googleapis.com/css?family=Unbounded' rel='stylesheet'>
+
+     <!-- Include MAIN GSAP CDN (KEEP integrity hash) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <!-- Link app.js (after GSAP) -->
+    <script src="app.js" defer></script>
+
+    <!-- Include GSAP Plugins (REMOVE integrity hashes) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js"></script>
+
+     <!-- Spline Viewer CDN -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.5/build/spline-viewer.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+     <nav> 
+        <div class="nav-container"> 
+            <div class="logo">Oridon</div>
+
+            <ul class="nav-links"> 
+                <li><a href="#buycrypto">Buy Crypto</a></li> 
+                <li><a href="#nftpark">NFT Park</a></li> 
+                <li><a href="#services">Prices</a></li> 
+                <li><a href="#connect">Connect</a></li>
+            </ul>
+
+            <div class="accounts"> 
+                <a href="/login" class="btn login">Login</a> 
+                <a href="/signup" class="btn signup">Sign Up</a>
+            </div>
+        </div>
+     </nav>
+
+     <!--Mobile Menu-->
+     <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">Atlas</div>
+            <div class="hamburger" id="hamburger">&#9776;</div>
+        </div>
+        <ul class="mobile-nav-links" id="mobile-nav-links">
+            <li><a href="#buycrypto">Buy Crypto</a></li> 
+            <li><a href="#nftpark">NFT Park</a></li> 
+            <li><a href="#services">Prices</a></li> 
+            <li><a href="#connect">Connect</a></li>
+            <li><a href="/login" class="btn login">Login</a></li> 
+            <li><a href="/signup" class="btn signup">Sign Up</a></li>
+        </ul>
+     </div>
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.5/build/spline-viewer.js"></script>
+
+     <section class="hero" id="hero"> 
+        <div class="hero-bg"></div>
+
+         <spline-viewer class="hero-3d-model" url="https://prod.spline.design/4lMBlmUEi1IJPEuk/scene.splinecode"></spline-viewer>
+
+        <div class="hero-content"> 
+            <h1 class="hero-title"><strong>Buy</strong> crypto, <strong>earn</strong> crypto every transaction</h1> 
+            <p class="hero-description">Securely buy over 200 cryptocurrencies to your cold wallet. No hidden fees, no centralized
+                exchanges. Earn up to 10% back in crypto on every purchase.
+            </p> 
+
+            <form action="/submit-your-email-endpoint" method="POST" class="email-form"> 
+                <input class="email" type="email" id="email" name="email" placeholder="Enter your email address" required> 
+                <button type="submit" class="btn signup">Sign Up</button>
+            </form>
+        </div>
+     </section>
+
+     <!--Current crypto price banner -->
+     <div class="crypto-banner-wrapper"> 
+        <div class="crypto-banner"> 
+
+            <div class="crypto">BTC $XXXXX (-1.2%)</div>
+            <div class="crypto">ETH $XXXXX (+2.5%)</div>
+            <div class="crypto">SOL $XXXXX (-0.8%)</div>
+            <div class="crypto">XRP $XXXXX (+3.1%)</div>
+            <div class="crypto">AVAX $XXXXX (+4.0%)</div>
+            <div class="crypto">BNB $XXXXX (+0.5%)</div>
+            <div class="crypto">ADA $XXXXX (-2.3%)</div> 
+            <div class="crypto">DOT $XXXXX (+1.8%)</div>
+            <div class="crypto">MATIC $XXXXX (+2.0%)</div>
+            <div class="crypto">LTC $XXXXX (-1.5%)</div>
+
+            <!--Creating the loop again-->
+            <div class="crypto">XRP $XXXXX (+3.1%)</div>
+            <div class="crypto">AVAX $XXXXX (+4.0%)</div>
+            <div class="crypto">BNB $XXXXX (+0.5%)</div>
+            <div class="crypto">BTC $XXXXX (-1.2%)</div>
+            <div class="crypto">ETH $XXXXX (+2.5%)</div>
+            <div class="crypto">SOL $XXXXX (-0.8%)</div>
+            <div class="crypto">ADA $XXXXX (-2.3%)</div> 
+            <div class="crypto">DOT $XXXXX (+1.8%)</div>
+            <div class="crypto">MATIC $XXXXX (+2.0%)</div>
+            <div class="crypto">LTC $XXXXX (-1.5%)</div>
+        </div>
+    </div>
+
+    <section> 
+        <div class="membership-options-wrapper">
+            <div class="membership-options-title"> 
+                <h1>View Membership Options</h1>
+                <p>Pick a plan, buy crypto here, and earn crypto back today.</p>
+            </div> 
+
+        <div class="membership-options-content">
+            <div class="membership-options-cards"> 
+                <div class="membership-card basic-card"> 
+                    <h2>Basic</h2>
+                    <p class="membership-price">$1000/month</p> 
+                    <p2>Buy up to $20,000 a month</p2>
+                     <ul>
+                        <li>Buy and sell over 200 cryptocurrencies</li>
+                        <li>Secure cold wallet storage</li>
+                        <li>Earn up to 2.5% back in crypto</li>
+                        <li>24/7 customer support</li>
+                        <li>Access to basic trading tools</li>
+                        <li>Monthly market analysis reports</li>
+                        <li>Exclusive webinars and tutorials</li>
+                        <li>Community access</li>
+                     </ul>
+                    <button class="btn select-plan">Select Plan</button> 
+                </div>
+                <div class="membership-card pro-card"> 
+                    <h2>Pro</h2>
+                    <p class="membership-price">$5000/month</p> 
+                    <p2>Buy up to $50,000 a month</p2>
+                        <ul> 
+                            <li>Everything in Basic</li>
+                            <li>Earn up to 5% back in crypto</li>
+                            <li>Advanced trading tools and analytics</li>
+                            <li>Priority customer support</li>
+                            <li>Personal account manager</li>
+                            <li>Access to beta features</li>
+                            <li>Weekly market analysis reports</li>
+                            <li>Invitations to exclusive events</li>
+                        </ul>
+                    <button class="btn select-plan">Select Plan</button> 
+                </div>
+                <div class="membership-card elite-card"> 
+                    <h2>Elite</h2>
+                    <p class="membership-price">Consult Today</p> 
+                    <p2>We will work with you to create a custom plan</p2>
+                        <ul> 
+                            <li>Everything in Pro</li>
+                            <li>Earn up to 10% back in crypto</li>
+                            <li>Customized trading strategies</li>
+                            <li>Dedicated 24/7 support team</li>
+                            <li>Exclusive market insights and reports</li>
+                            <li>Personalized investment advice</li>
+                            <li>Access to VIP events and networking opportunities</li>
+                            <li>Dedicated account concierge</li>
+                        </ul>
+                    <button class="btn select-plan">Select Plan</button> 
+                </div>
+             </div>
+            </div>
+        </div>
+    </section>
+
+
+
+</body>
+</html>
